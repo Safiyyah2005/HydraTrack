@@ -102,6 +102,27 @@
             android:text="View Intake History"
             android:layout_marginTop="12dp" />
 
+        <Button
+            android:id="@+id/btnAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="About HydraTrack"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Reset Daily Intake"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnShare"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Share My Progress"
+            android:layout_marginTop="12dp" />
+
         <!-- Results Section -->
         <TextView
             android:layout_width="wrap_content"

@@ -1,20 +1,41 @@
 package com.example.hydratrack
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import android.widget.TextView
+import android.content.Intent
+import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class AboutActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
         setContentView(R.layout.activity_about)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        // Find the GitHub TextView
+        val tvGithub = findViewById<TextView>(R.id.tvGithub)
+
+        // Open GitHub repository when clicked
+        tvGithub.setOnClickListener {
+            val githubUrl =
+                "https://github.com/Safiyyah2005/HydraTrack"
+
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse(githubUrl)
+            )
+
+            startActivity(intent)
+        }
+
+        // Back button
+        val btnBack =
+            findViewById<Button>(R.id.btnAboutBack)
+
+        btnBack.setOnClickListener {
+            finish()
         }
     }
 }
