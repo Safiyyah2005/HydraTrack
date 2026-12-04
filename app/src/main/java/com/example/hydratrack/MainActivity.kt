@@ -122,17 +122,29 @@ class MainActivity : AppCompatActivity() {
             val numberOfCups = cupsText.toIntOrNull()
 
             // Validate inputs
-            if (target == null  || target <= 0 ||
-            numberOfCups == null || numberOfCups <= 0) {
+            if (target == null || target !in 1..10000) {
 
-            Toast.makeText(
-                this,
-                "Please enter valid positive numbers.",
-                Toast.LENGTH_SHORT
-            ).show()
+                Toast.makeText(
+                    this,
+                    "Daily target must be between 1 and 10000 ml.",
+                    Toast.LENGTH_SHORT
+                ).show()
 
-            return@setOnClickListener
-        }// Get selected cup size
+                return@setOnClickListener
+            }
+
+            if (numberOfCups == null || numberOfCups !in 1..50) {
+
+                Toast.makeText(
+                    this,
+                    "Number of cups must be between 1 and 50.",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                return@setOnClickListener
+            }
+
+            // Get selected cup size
 val cupSize = binding.spCupSize.selectedItem
     .toString()
     .replace(" ml", "")
@@ -142,8 +154,21 @@ val cupSize = binding.spCupSize.selectedItem
 val previousIntake = prefs.getInt("totalIntake", 0)
 
 // Calculate new intake and cumulative total
-val newIntake = cupSize * numberOfCups
-val totalIntake = previousIntake + newIntake
+            val newIntake = cupSize.toLong() * numberOfCups.toLong()
+            val totalIntake = previousIntake.toLong() + newIntake
+
+            if (totalIntake > 100000L) {
+
+                Toast.makeText(
+                    this,
+                    "Total intake cannot exceed 100000 ml.",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                return@setOnClickListener
+            }
+            val newIntakeValue = newIntake.toInt()
+            val totalIntakeValue = totalIntake.toInt()
 
 // Calculate remaining and progress
 val remaining = (target - totalIntake).coerceAtLeast(0)
@@ -193,7 +218,7 @@ history.put(record)
 // Save current progress and history
 prefs.edit().apply {
     putInt("dailyTarget", target)
-    putInt("totalIntake", totalIntake)
+    putInt("totalIntake", totalIntakeValue)
     putString("latestRecord", record)
     putString("historyRecords", history.toString())
     apply()
