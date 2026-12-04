@@ -141,4 +141,21 @@ GitHub: https://github.com/Safiyyah2005/HydraTrack
 
 ---
 
+## Application Screenshots
+
+### 1. Home Page
+The Home Page allows users to enter their daily water intake target, select their cup size, calculate their water consumption, and view their progress.
+
+![HydraTrack Home Page](screenshots/home.jpg)
+
+### 2. History Page
+The History Page displays previously saved water intake records so users can review their progress.
+
+![HydraTrack History Page](screenshots/history.jpg)
+
+### 3. About Page
+The About Page displays the application and developer information, including the GitHub repository link.
+
+![HydraTrack About Page](screenshots/about.jpg)
+
 © 2026 HydraTrack. Developed for academic purposes.
