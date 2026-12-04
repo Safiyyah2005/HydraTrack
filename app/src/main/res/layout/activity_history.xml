@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F8FC">
+    android:background="#F0F7FC"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,42 +11,71 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- Page Title -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="📋 Intake History"
-            android:textColor="#1565C0"
+            android:textColor="#126DA5"
             android:textSize="28sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginTop="8dp" />
 
+        <!-- Subtitle -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Your previous water intake records"
-            android:textColor="#555555"
+            android:textColor="#526B7A"
             android:textSize="16sp"
             android:gravity="center"
-            android:layout_marginBottom="28dp" />
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp" />
 
-        <TextView
-            android:id="@+id/tvHistoryRecords"
+        <!-- History Records Card -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No saved records yet.\n\nYour water intake history will appear here."
-            android:textColor="#333333"
-            android:textSize="16sp"
-            android:gravity="center"
-            android:padding="24dp"
-            android:background="#FFFFFF" />
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="#FFFFFF"
+            android:elevation="3dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Saved Records"
+                android:textColor="#126DA5"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tvHistoryRecords"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No saved records yet.\n\nYour water intake history will appear here."
+                android:textColor="#263746"
+                android:textSize="16sp"
+                android:gravity="start"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp" />
+
+        </LinearLayout>
+
+        <!-- Back Button -->
         <Button
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="52dp"
             android:text="Back to Home"
-            android:layout_marginTop="28dp" />
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:backgroundTint="#168FE0" />
 
     </LinearLayout>
 
